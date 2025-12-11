@@ -6,7 +6,6 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const generateJWT = require("../utils/generateJWT");
 
-
 const getAllUsers = asyncWrapper(async (req, res) => {
   const limit = parseInt(req.query.limit) || 2;
   const page = parseInt(req.query.page) || 1;
@@ -25,7 +24,7 @@ const getAllUsers = asyncWrapper(async (req, res) => {
 const register = asyncWrapper(
     async (req, resp, next) => {
         let {firstName,lastName,email,password, role} = req.body;
-        
+      
         const oldUser = await User.findOne({email});
 
         if(oldUser){
@@ -36,7 +35,7 @@ const register = asyncWrapper(
         const hash = bcrypt.hashSync(password, 10);
 
         //generate JWT token
-        const newUser = await User({firstName,lastName,email,password:hash, role});
+        const newUser = await User({firstName,lastName,email,password:hash, role , avatar: req.file.filename});
 
         const token = generateJWT({email: newUser.email, id: newUser._id, role: newUser.role});
         newUser.token = token;

@@ -3,9 +3,11 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const httpStatusText = require('./utils/httpStatusText');
 const app = express();
+const path = require('path');
+
 
 app.use(cors());
-
+app.use('/uploads', express.static(path.join(__dirname,'uploads')));
 
 require('dotenv').config();
 const url = process.env.MONGO_URL;
